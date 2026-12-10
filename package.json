@@ -1,17 +1,13 @@
 {
-  "name": "ecommerce-react",
-  "version": "1.2.0",
-  "main": "src/index.jsx",
-  "license": "MIT",
+  "name": "driftholic",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drift Holic RC store (demo)",
+  "license": "Apache-2.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "serve": "vite preview"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^2.0.0",
-    "sass": "^1.53.0",
-    "vite": "^3.0.2"
   },
   "dependencies": {
     "@ant-design/icons": "^4.6.2",
@@ -32,5 +28,10 @@
     "redux-saga": "^1.1.3",
     "uuid": "^8.3.2",
     "yup": "^0.32.9"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^2.0.0",
+    "sass": "^1.53.0",
+    "vite": "^3.0.2"
   }
 }

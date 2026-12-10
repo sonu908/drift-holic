@@ -15,14 +15,7 @@
 
 .text-accent { color: $red; }
 .text-subtle { color: $text-muted; }
-.text-center { text-align: center; }
 .d-block { display: block; }
-
-.d-flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 .hide-mobile {
   @include down($bp-md) {

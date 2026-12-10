@@ -9,7 +9,6 @@ const withCheckout = (Component) => withRouter((props) => {
   const state = useSelector((store) => ({
     basket: store.basket,
     shipping: store.checkout.shipping,
-    payment: store.checkout.payment,
     profile: store.profile || {}
   }));
 
@@ -18,10 +17,8 @@ const withCheckout = (Component) => withRouter((props) => {
   return (
     <main className="content">
       <Component
-        // eslint-disable-next-line react/jsx-props-no-spreading
         {...props}
         basket={state.basket}
-        payment={state.payment}
         profile={state.profile}
         shipping={state.shipping}
         subtotal={calculateTotal(state.basket.map((product) => product.price * product.quantity))}

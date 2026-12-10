@@ -1,4 +1,4 @@
-import { UPDATE_EMAIL, UPDATE_PROFILE } from '@/constants/constants';
+import { UPDATE_PROFILE } from '@/constants/constants';
 import { ACCOUNT } from '@/constants/routes';
 import { displayActionMessage } from '@/helpers/utils';
 import { call, put } from 'redux-saga/effects';
@@ -14,13 +14,6 @@ const readFileAsDataUrl = (file) => new Promise((resolve) => {
 
 function* profileSaga({ type, payload }) {
   switch (type) {
-    case UPDATE_EMAIL: {
-      yield put(setLoading(false));
-      yield call(history.push, ACCOUNT);
-      yield call(displayActionMessage, 'Email Updated Successfully!', 'success');
-      break;
-    }
-
     case UPDATE_PROFILE: {
       try {
         const { avatarFile, bannerFile } = payload.files;

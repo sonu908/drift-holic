@@ -1,4 +1,3 @@
-/* eslint-disable react/forbid-prop-types */
 import { Preloader } from '@/components/common';
 import PropType from 'prop-types';
 import React, { StrictMode } from 'react';

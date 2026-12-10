@@ -1,13 +1,10 @@
-/* eslint-disable react/forbid-prop-types */
-/* eslint-disable react/jsx-props-no-spreading */
-/* eslint-disable no-nested-ternary */
 import { ADMIN_DASHBOARD, SIGNIN } from '@/constants/routes';
 import PropType from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
 import { Redirect, Route } from 'react-router-dom';
 
-const PrivateRoute = ({
+const ClientRoute = ({
   isAuth, role, component: Component, ...rest
 }) => (
   <Route
@@ -28,7 +25,6 @@ const PrivateRoute = ({
       return (
         <Redirect to={{
           pathname: SIGNIN,
-          // eslint-disable-next-line react/prop-types
           state: { from: props.location }
         }}
         />
@@ -37,17 +33,15 @@ const PrivateRoute = ({
   />
 );
 
-PrivateRoute.defaultProps = {
+ClientRoute.defaultProps = {
   isAuth: false,
   role: 'USER'
 };
 
-PrivateRoute.propTypes = {
+ClientRoute.propTypes = {
   isAuth: PropType.bool,
   role: PropType.string,
-  component: PropType.func.isRequired,
-  // eslint-disable-next-line react/require-default-props
-  rest: PropType.any
+  component: PropType.func.isRequired
 };
 
 const mapStateToProps = ({ auth }) => ({
@@ -55,4 +49,4 @@ const mapStateToProps = ({ auth }) => ({
   role: auth?.role || ''
 });
 
-export default connect(mapStateToProps)(PrivateRoute);
+export default connect(mapStateToProps)(ClientRoute);

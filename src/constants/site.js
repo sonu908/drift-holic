@@ -1,7 +1,6 @@
 // Store-wide settings. Update these values to match the live business details.
 
 export const SITE_NAME = 'Drift Holic';
-export const SITE_TAGLINE = 'RC Hobby • Ride • Explore • Enjoy';
 
 // WhatsApp number in international format without "+" or spaces (placeholder).
 export const WHATSAPP_NUMBER = '919999999999';

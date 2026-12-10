@@ -180,22 +180,6 @@
   animation: modal-in .25s ease;
 }
 
-.modal-body {
-  max-width: 40rem;
-}
-
-.modal-title {
-  @include display(800);
-  font-size: 2.6rem;
-}
-
-.modal-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
 .modal-close-button {
   position: absolute;
   top: 1rem;

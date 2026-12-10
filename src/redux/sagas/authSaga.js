@@ -44,7 +44,7 @@ function* completeSignIn({
     role,
     dateJoined: Date.now()
   }));
-  yield put(signInSuccess({ id, role, provider: 'password' }));
+  yield put(signInSuccess({ id, role }));
   yield put(setAuthStatus({
     success: true,
     type: 'auth',

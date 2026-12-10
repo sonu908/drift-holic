@@ -5,8 +5,7 @@ export default (state = null, action) => {
     case SIGNIN_SUCCESS:
       return {
         id: action.payload.id,
-        role: action.payload.role,
-        provider: action.payload.provider
+        role: action.payload.role
       };
     case SIGNOUT_SUCCESS:
       return null;

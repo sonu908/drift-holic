@@ -3,14 +3,13 @@ import { Boundary, ImageLoader, PageHeader } from '@/components/common';
 import { ACCOUNT } from '@/constants/routes';
 import { Formik } from 'formik';
 import {
-  useDocumentTitle, useFileHandler, useModal, useScrollTop
+  useDocumentTitle, useFileHandler, useScrollTop
 } from '@/hooks';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setLoading } from '@/redux/actions/miscActions';
 import { updateProfile } from '@/redux/actions/profileActions';
 import * as Yup from 'yup';
-import ConfirmModal from './ConfirmModal';
 import EditForm from './EditForm';
 
 const FormSchema = Yup.object().shape({
@@ -35,16 +34,14 @@ const EditProfile = () => {
   useDocumentTitle('Edit Account');
   useScrollTop();
 
-  const modal = useModal();
   const dispatch = useDispatch();
 
   useEffect(() => () => {
     dispatch(setLoading(false));
   }, []);
 
-  const { profile, auth, isLoading } = useSelector((state) => ({
+  const { profile, isLoading } = useSelector((state) => ({
     profile: state.profile,
-    auth: state.auth,
     isLoading: state.app.loading
   }));
 
@@ -61,7 +58,7 @@ const EditProfile = () => {
     onFileChange
   } = useFileHandler({ avatar: {}, banner: {} });
 
-  const update = (form, credentials = {}) => {
+  const update = (form) => {
     dispatch(updateProfile({
       updates: {
         fullname: form.fullname,
@@ -74,27 +71,16 @@ const EditProfile = () => {
       files: {
         bannerFile: imageFile.banner.file,
         avatarFile: imageFile.avatar.file
-      },
-      credentials
+      }
     }));
   };
 
-  const onConfirmUpdate = (form, password) => {
-    if (password) {
-      update(form, { email: form.email, password });
-    }
-  };
-
   const onSubmitUpdate = (form) => {
-    // check if data has changed
+    // Only save when something changed.
     const fieldsChanged = Object.keys(form).some((key) => profile[key] !== form[key]);
 
     if (fieldsChanged || (Boolean(imageFile.banner.file || imageFile.avatar.file))) {
-      if (form.email !== profile.email) {
-        modal.onOpenModal();
-      } else {
-        update(form);
-      }
+      update(form);
     }
   };
 
@@ -166,14 +152,7 @@ const EditProfile = () => {
                   )}
                 </div>
               </div>
-              <EditForm
-                authProvider={auth.provider}
-                isLoading={isLoading}
-              />
-              <ConfirmModal
-                onConfirmUpdate={onConfirmUpdate}
-                modal={modal}
-              />
+              <EditForm isLoading={isLoading} />
             </>
           )}
         </Formik>

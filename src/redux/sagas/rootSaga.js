@@ -18,10 +18,7 @@ function* rootSaga() {
     ACTION.EDIT_PRODUCT,
     ACTION.GET_PRODUCTS
   ], productSaga);
-  yield takeLatest([
-    ACTION.UPDATE_EMAIL,
-    ACTION.UPDATE_PROFILE
-  ], profileSaga);
+  yield takeLatest(ACTION.UPDATE_PROFILE, profileSaga);
 }
 
 export default rootSaga;

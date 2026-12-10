@@ -44,7 +44,6 @@ const SelectField = ({
     {touched[field.name] && errors[field.name]
       ? <span className="label-input label-error">{errors[field.name]}</span>
       : <label className="label-input" htmlFor={field.name}>{label}</label>}
-    {/* eslint-disable-next-line react/jsx-props-no-spreading */}
     <select id={field.name} {...field}>
       {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -83,7 +82,6 @@ const ProductForm = ({ product, onSubmit, isLoading }) => {
 
   const onSubmitForm = (form) => {
     if (!imageFile.image.file && !product.image) {
-      // eslint-disable-next-line no-alert
       alert('Product thumbnail image is required.');
       return;
     }

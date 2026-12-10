@@ -1,4 +1,3 @@
-/* eslint-disable react/forbid-prop-types */
 import { useField } from 'formik';
 import PropType from 'prop-types';
 import React from 'react';

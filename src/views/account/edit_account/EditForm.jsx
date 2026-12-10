@@ -6,7 +6,7 @@ import PropType from 'prop-types';
 import React from 'react';
 import { useHistory } from 'react-router-dom';
 
-const EditForm = ({ isLoading, authProvider }) => {
+const EditForm = ({ isLoading }) => {
   const history = useHistory();
   const { values, submitForm } = useFormikContext();
 
@@ -22,7 +22,7 @@ const EditForm = ({ isLoading, authProvider }) => {
         style={{ textTransform: 'capitalize' }}
       />
       <Field
-        disabled={authProvider !== 'password' || isLoading}
+        disabled={isLoading}
         name="email"
         type="email"
         label="* Email Address"
@@ -72,8 +72,7 @@ const EditForm = ({ isLoading, authProvider }) => {
 };
 
 EditForm.propTypes = {
-  isLoading: PropType.bool.isRequired,
-  authProvider: PropType.string.isRequired
+  isLoading: PropType.bool.isRequired
 };
 
 export default EditForm;

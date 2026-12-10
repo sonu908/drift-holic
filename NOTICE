@@ -1,0 +1,13 @@
+Drift Holic RC store
+
+This project is a modified derivative of "ecommerce-react" (Salinaka), an
+open-source React e-commerce template by Julius Guevarra (jgudo), distributed
+under the Apache License, Version 2.0. A copy of that license is in the
+LICENSE file.
+
+The original source files have been substantially modified: the storefront,
+branding, styles, data layer, authentication, checkout and assets were
+rewritten for Drift Holic.
+
+Third-party packages listed in package.json are distributed under their own
+licenses, included with each package in node_modules.

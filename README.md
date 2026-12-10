@@ -24,3 +24,13 @@ npm run serve    # preview the production build
   Signing in as `admin@driftholic.com` opens the admin panel at `/admin/dashboard`.
 
 See [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) for the architecture.
+
+## Status
+
+This is a demo build, not a production release.
+
+## License
+
+Drift Holic is derived from an open-source template licensed under the Apache License 2.0.
+The license text is in [LICENSE](LICENSE) and the required attribution is in [NOTICE](NOTICE).
+Keep both files with the source code.
