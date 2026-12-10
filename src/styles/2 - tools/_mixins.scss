@@ -1,0 +1,32 @@
+// Mobile-first media queries.
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: $bp - .02px) {
+    @content;
+  }
+}
+
+// Condensed italic uppercase headline style used across the store.
+@mixin display($weight: 800) {
+  font-family: $font-display;
+  font-weight: $weight;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin red-gradient {
+  background: linear-gradient(180deg, $red-bright 0%, #c60d14 100%);
+}

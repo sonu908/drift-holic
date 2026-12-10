@@ -1,0 +1,706 @@
+//
+// MESSAGE DISPLAY / PRELOADER / 404 ---------
+//
+.message-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  min-height: 36vh;
+  padding: 4rem 1.6rem;
+  text-align: center;
+}
+
+.message-display-icon {
+  font-size: 5.2rem;
+  color: $red-bright;
+}
+
+.message-display-title {
+  margin: 0;
+  @include display(800);
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+}
+
+.message-display-desc {
+  max-width: 44rem;
+  margin-bottom: 1.2rem;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: z('toast');
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: $bg;
+
+  img {
+    width: 22rem;
+    height: auto;
+  }
+}
+
+.preloader-bar {
+  position: relative;
+  width: 18rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: $surface-3;
+
+  span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    background: $red;
+    animation: loader-slide 1s ease-in-out infinite;
+  }
+}
+
+.page-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 4rem 1.6rem;
+  text-align: center;
+
+  h1, h2 {
+    @include display(800);
+    font-size: 3rem;
+  }
+}
+
+.page-not-found-code {
+  @include display(800);
+  font-size: clamp(9rem, 22vw, 16rem);
+  line-height: .9;
+  color: transparent;
+  -webkit-text-stroke: 2px $red;
+}
+
+.page-not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+//
+// AUTH ---------
+//
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.6rem 0 4rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 44rem;
+  padding: 2.8rem 2rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: linear-gradient(180deg, $surface-2, $surface);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .5);
+  text-align: center;
+
+  @include up($bp-md) {
+    padding: 3.6rem 3.2rem;
+  }
+}
+
+.auth-logo {
+  height: 5.6rem;
+  width: auto;
+  margin: 0 auto 1.6rem;
+}
+
+.auth-title {
+  margin-bottom: .4rem;
+  @include display(800);
+  font-size: 3.2rem;
+}
+
+.auth-subtitle {
+  margin-bottom: 2.4rem;
+  font-size: 1.4rem;
+}
+
+.auth-form {
+  text-align: left;
+
+  .button { margin-top: .8rem; }
+}
+
+.auth-forgot {
+  display: block;
+  margin: -.6rem 0 1.2rem;
+  text-align: right;
+  font-size: 1.3rem;
+  color: $text-muted;
+
+  &:hover { color: $red-bright; }
+}
+
+.auth-note {
+  margin: 1.6rem 0 0;
+  font-size: 1.2rem;
+  color: $text-dim;
+  text-align: center;
+}
+
+.auth-footer {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  color: $text-muted;
+
+  a {
+    color: $red-bright;
+    font-weight: 500;
+  }
+}
+
+//
+// ACCOUNT ---------
+//
+.user-tab-nav {
+  display: flex;
+  gap: .4rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  border-bottom: 1px solid $border;
+  scrollbar-width: none;
+}
+
+.user-tab-item {
+  flex-shrink: 0;
+  padding: 1.2rem 1.6rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: $text-muted;
+  @include display(700);
+  font-size: 1.7rem;
+  cursor: pointer;
+
+  &:hover { color: $white; }
+
+  &.is-active {
+    color: $white;
+    border-bottom-color: $red;
+  }
+}
+
+.user-profile {
+  overflow: hidden;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+}
+
+.user-profile-banner {
+  position: relative;
+  height: 14rem;
+  background: $surface-2;
+
+  @include up($bp-md) {
+    height: 20rem;
+  }
+}
+
+.user-profile-banner-wrapper {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.user-profile-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-profile-avatar {
+  position: absolute;
+  left: 2rem;
+  bottom: -4.8rem;
+  width: 9.6rem;
+  height: 9.6rem;
+  border: 4px solid $surface;
+  border-radius: 50%;
+  background: $surface-2;
+  box-shadow: 0 0 0 2px $red;
+}
+
+.user-profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-profile-body {
+  padding: 6rem 2rem 2.4rem;
+}
+
+.user-profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.user-profile-name {
+  margin: 0;
+  @include display(800);
+  font-size: 3rem;
+}
+
+.user-profile-actions {
+  display: flex;
+  gap: .8rem;
+}
+
+.user-profile-details {
+  display: grid;
+  gap: 1.2rem;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.user-profile-detail {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  background: $bg;
+
+  > span:first-child {
+    font-size: 1.15rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $text-dim;
+  }
+}
+
+.edit-user {
+  .user-profile {
+    margin-bottom: 2rem;
+  }
+
+  .user-profile-details {
+    display: block;
+    padding: 6rem 2rem 2rem;
+  }
+}
+
+.edit-button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: $red;
+  color: $white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .5);
+
+  &:hover { filter: brightness(1.1); }
+}
+
+.edit-banner-button {
+  top: 1.2rem;
+  right: 1.2rem;
+}
+
+.edit-avatar-button {
+  right: -.4rem;
+  bottom: -.4rem;
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.loading-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, .6);
+  font-size: 2.4rem;
+  color: $red-bright;
+}
+
+.edit-user-action {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.orders {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.order-card {
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+  overflow: hidden;
+}
+
+.order-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2.4rem;
+  padding: 1.4rem 1.6rem;
+  border-bottom: 1px solid $border;
+  background: $surface-2;
+  font-size: 1.4rem;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.order-card-label {
+  font-size: 1.1rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $text-dim;
+}
+
+.order-card-status {
+  margin-left: auto;
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, .12);
+  color: $warning;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.order-card-items {
+  margin: 0;
+  padding: .4rem 1.6rem;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid $border;
+    font-size: 1.4rem;
+
+    &:last-child { border-bottom: 0; }
+  }
+
+  img {
+    width: 6.4rem;
+    height: 4.4rem;
+    object-fit: cover;
+    border-radius: .6rem;
+    background: $bg;
+  }
+}
+
+.order-card-foot {
+  padding: 1.2rem 1.6rem;
+  border-top: 1px solid $border;
+  font-size: 1.3rem;
+  color: $text-muted;
+}
+
+.user-nav {
+  position: relative;
+}
+
+.user-nav-toggle {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .4rem;
+  border: 0;
+  background: none;
+  color: $text;
+  cursor: pointer;
+}
+
+.user-nav-img {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-nav-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .6rem);
+  z-index: z('dropdown');
+  min-width: 18rem;
+  padding: .6rem 0;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  background: $surface-2;
+}
+
+.user-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.6rem;
+  border: 0;
+  background: none;
+  color: $text;
+  font-size: 1.4rem;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: $surface-3; }
+}
+
+//
+// CHECKOUT ---------
+//
+.checkout {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.step-tracker {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 2.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step-tracker-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  color: $text-dim;
+
+  &:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 1.8rem;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: $border-strong;
+    z-index: 0;
+  }
+
+  &.is-active,
+  &.is-done {
+    color: $text;
+
+    &::before { background: $red; }
+
+    .step-tracker-num {
+      border-color: $red;
+      background: $red;
+      color: $white;
+    }
+  }
+
+  &.is-active .step-tracker-num {
+    box-shadow: 0 0 0 4px rgba(227, 19, 27, .25);
+  }
+}
+
+.step-tracker-num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 2px solid $border-strong;
+  border-radius: 50%;
+  background: $surface;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.step-tracker-label {
+  @include display(700);
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.checkout-card {
+  padding: 2rem 1.6rem;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface;
+
+  @include up($bp-md) {
+    padding: 2.8rem 3.2rem;
+  }
+}
+
+.checkout-title {
+  margin-bottom: .4rem;
+  @include display(800);
+  font-size: 2.8rem;
+}
+
+.checkout-items {
+  margin: 1.6rem 0;
+
+  .basket-item:last-child { border-bottom: 0; }
+}
+
+.checkout-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.4rem;
+
+  .button { flex: 1; max-width: 26rem; }
+
+  @include down($bp-sm) {
+    flex-direction: column-reverse;
+
+    .button { max-width: none; }
+  }
+}
+
+.order-totals {
+  margin: 1.6rem 0 0;
+  padding: 1.6rem;
+  border-radius: $radius-sm;
+  background: $bg;
+  border: 1px solid $border;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    padding: .4rem 0;
+    font-size: 1.4rem;
+  }
+
+  dt { color: $text-muted; }
+  dd { margin: 0; font-weight: 500; }
+}
+
+.order-totals-grand {
+  margin-top: .8rem;
+  padding-top: 1.2rem !important;
+  border-top: 1px solid $border;
+
+  dt { color: $text !important; font-weight: 700; }
+
+  dd {
+    @include display(800);
+    font-size: 2.6rem;
+    color: $white;
+  }
+}
+
+.option-group {
+  margin: 0 0 1.6rem;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  background: $bg;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+
+  &:hover { border-color: $text-dim; }
+
+  &.is-selected {
+    border-color: $red;
+    background: rgba(227, 19, 27, .07);
+  }
+}
+
+.option-card-icon {
+  font-size: 2.4rem;
+  color: $red-bright;
+}
+
+.option-card-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-size: 1.4rem;
+
+  .text-subtle { font-size: 1.25rem; }
+}
+
+.option-card-price {
+  @include display(800);
+  font-size: 1.8rem;
+}
+
+.checkout-review {
+  margin: 1.6rem 0 0;
+  padding: 1.6rem;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  background: $bg;
+  overflow-wrap: anywhere;
+
+  p { margin: 0; line-height: 1.6; }
+}
+
+.checkout-review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .8rem;
+
+  h4 {
+    margin: 0;
+    @include display(700);
+    font-size: 1.6rem;
+    color: $text-muted;
+  }
+}
+
+// Blank landing page for "Proceed to Pay" (payment gateway placeholder).
+.payment-page {
+  min-height: 100vh;
+  background: $bg;
+}

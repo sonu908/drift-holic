@@ -1,0 +1,118 @@
+//
+// BASE ---------
+//
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: $bg;
+  color: $text;
+  font-family: $font-body;
+  font-size: $base-font-size;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.is-basket-open,
+body.is-menu-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 .5em;
+  font-family: $font-display;
+  font-weight: 700;
+  line-height: 1.1;
+  color: $text;
+}
+
+p {
+  margin: 0 0 1em;
+  color: $text-muted;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid $red-bright;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: $red;
+  color: $white;
+}
+
+// ---- Layout ----
+.store {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  padding-bottom: calc(#{$bottom-nav-h} + env(safe-area-inset-bottom));
+
+  @include up($bp-md) {
+    padding-bottom: 0;
+  }
+}
+
+.store-body {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: $container;
+  margin: 0 auto;
+  padding: 0 $gutter;
+}
+
+.content {
+  width: 100%;
+  max-width: $container;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 2rem $gutter 6rem;
+
+  @include up($bp-md) {
+    padding: 3.2rem $gutter 8rem;
+  }
+}
+
+.section {
+  padding: 2.4rem 0;
+
+  @include up($bp-md) {
+    padding: 3.2rem 0;
+  }
+}

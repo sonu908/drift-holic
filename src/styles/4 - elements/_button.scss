@@ -1,0 +1,180 @@
+//
+// BUTTONS ---------
+//
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  height: 4.4rem;
+  padding: 0 2rem;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  @include red-gradient;
+  color: $white;
+  @include display(700);
+  font-size: 1.7rem;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(227, 19, 27, .22);
+  transition: transform .15s ease, filter .15s ease, background .2s ease, border-color .2s ease, color .2s ease;
+
+  .anticon,
+  svg {
+    font-size: 1.1em;
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+}
+
+.button-small {
+  height: 3.6rem;
+  padding: 0 1.4rem;
+  font-size: 1.5rem;
+}
+
+.button-large {
+  height: 5.2rem;
+  padding: 0 2.8rem;
+  font-size: 2rem;
+}
+
+.button-block {
+  width: 100%;
+}
+
+.button-outline {
+  background: transparent;
+  border-color: $border-strong;
+  color: $text;
+  box-shadow: none;
+
+  &:hover:not(:disabled) {
+    filter: none;
+    border-color: $red;
+    background: rgba(227, 19, 27, .08);
+    color: $white;
+  }
+}
+
+.button-danger {
+  background: transparent;
+  border-color: rgba(255, 77, 87, .45);
+  color: $danger;
+  box-shadow: none;
+
+  &:hover:not(:disabled) {
+    filter: none;
+    background: rgba(255, 77, 87, .12);
+  }
+}
+
+// Slanted racing call-to-action (the "SHOP NOW" style from the design).
+.button-cta {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0 2.6rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: .9rem;
+    @include red-gradient;
+    transform: skewX(-12deg);
+    box-shadow: 0 8px 24px rgba(227, 19, 27, .35), inset 0 1px 0 rgba(255, 255, 255, .25);
+  }
+
+  &.button-block {
+    width: calc(100% - 1.2rem);
+    margin: 0 .6rem;
+  }
+}
+
+.button-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: $text-muted;
+  font-size: 1.3rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:hover {
+    color: $white;
+  }
+}
+
+// Round icon buttons
+.wishlist-button {
+  display: inline-grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(0, 0, 0, .6);
+  color: $white;
+  font-size: 1.7rem;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, transform .15s ease;
+
+  &:hover {
+    color: $red-bright;
+    border-color: $red;
+  }
+
+  &.is-active {
+    color: $red-bright;
+    border-color: $red;
+    animation: pop .3s ease;
+  }
+}
+
+.whatsapp-button {
+  display: inline-grid;
+  place-items: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: $whatsapp;
+  color: $white;
+  font-size: 2.8rem;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, .3);
+  transition: transform .15s ease;
+
+  &:hover {
+    transform: scale(1.06);
+  }
+}
+
+.whatsapp-button-label {
+  display: inline-flex;
+  gap: .8rem;
+  width: auto;
+  padding: 0 1.8rem;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  font-weight: 500;
+}

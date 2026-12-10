@@ -1,0 +1,177 @@
+//
+// FORMS ---------
+//
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.6rem;
+  min-width: 0;
+}
+
+.label-input {
+  display: block;
+  margin-bottom: .6rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+.label-error {
+  color: $danger;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.input-form,
+select,
+textarea,
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+input[type='search'],
+input[type='month'],
+input[type='tel'] {
+  width: 100%;
+  height: 4.6rem;
+  padding: 0 1.4rem;
+  background: $surface-2;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  color: $text;
+  font-family: $font-body;
+  font-size: 1.5rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+
+  &::placeholder {
+    color: $text-dim;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $red;
+    box-shadow: 0 0 0 3px rgba(227, 19, 27, .2);
+  }
+
+  &:disabled,
+  &[readonly] {
+    opacity: .7;
+  }
+}
+
+textarea {
+  height: auto;
+  padding: 1.2rem 1.4rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select {
+  appearance: none;
+  padding-right: 3.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.4rem center;
+  cursor: pointer;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1.8rem;
+  height: 1.8rem;
+  accent-color: $red;
+  cursor: pointer;
+}
+
+.input-error {
+  border-color: $danger !important;
+}
+
+.form-grid {
+  display: grid;
+  column-gap: 1.6rem;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-error,
+.form-success {
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.4rem;
+  border-radius: $radius-sm;
+  font-size: 1.4rem;
+  text-align: left;
+}
+
+.form-error {
+  background: rgba(255, 77, 87, .1);
+  border: 1px solid rgba(255, 77, 87, .4);
+  color: #ffb4b8;
+}
+
+.form-success {
+  background: rgba(34, 197, 94, .1);
+  border: 1px solid rgba(34, 197, 94, .4);
+  color: #86efac;
+}
+
+// react-phone-input-2 dark overrides
+.react-tel-input {
+  font-family: $font-body !important;
+
+  .form-control {
+    width: 100% !important;
+    height: 4.6rem !important;
+    padding-left: 5.2rem !important;
+    background: $surface-2 !important;
+    border: 1px solid $border-strong !important;
+    border-radius: $radius-sm !important;
+    color: $text !important;
+    font-size: 1.5rem !important;
+
+    &:focus {
+      border-color: $red !important;
+      box-shadow: 0 0 0 3px rgba(227, 19, 27, .2) !important;
+    }
+  }
+
+  .flag-dropdown {
+    background: $surface-3 !important;
+    border-color: $border-strong !important;
+    border-radius: $radius-sm 0 0 $radius-sm !important;
+
+    &.open .selected-flag,
+    .selected-flag:hover,
+    .selected-flag:focus {
+      background: $surface-3 !important;
+    }
+  }
+
+  .country-list {
+    background: $surface-2 !important;
+    color: $text;
+
+    .country:hover,
+    .country.highlight {
+      background: $surface-3 !important;
+    }
+
+    .dial-code {
+      color: $text-dim !important;
+    }
+
+    .search {
+      background: $surface-2 !important;
+    }
+
+    .search-box {
+      background: $surface-3 !important;
+      border-color: $border-strong !important;
+      color: $text;
+    }
+  }
+}
