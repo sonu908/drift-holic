@@ -6,6 +6,7 @@ export const RECOMMENDED_PRODUCTS = '/recommended';
 export const WISHLIST = '/wishlist';
 export const ACCOUNT = '/account';
 export const ACCOUNT_EDIT = '/account/edit';
+export const ADMIN_LOGIN = '/admin/login';
 export const ADMIN_DASHBOARD = '/admin/dashboard';
 export const ADMIN_PRODUCTS = '/admin/products';
 export const ADD_PRODUCT = '/admin/add';

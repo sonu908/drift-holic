@@ -8,8 +8,8 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/';
 export const YOUTUBE_URL = 'https://www.youtube.com/';
 export const SUPPORT_EMAIL = 'support@example.com';
 
-// Signing in with this email unlocks the admin panel (local demo auth).
-export const ADMIN_EMAIL = 'admin@driftholic.com';
+// Products at or below this stock level are flagged as low stock.
+export const LOW_STOCK_THRESHOLD = 5;
 
 export const CURRENCY = 'INR';
 export const LOCALE = 'en-IN';

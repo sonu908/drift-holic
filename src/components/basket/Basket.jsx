@@ -3,17 +3,24 @@ import { Boundary } from '@/components/common';
 import { CHECKOUT_STEP_1, SHOP } from '@/constants/routes';
 import { calculateTotal, closeBasket, displayMoney } from '@/helpers/utils';
 import React, { useEffect } from 'react';
+import { useCatalog } from '@/hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useHistory } from 'react-router-dom';
-import { clearBasket } from '@/redux/actions/basketActions';
+import { clearBasket, syncBasket } from '@/redux/actions/basketActions';
 import BasketItem from './BasketItem';
 
 const Basket = () => {
   const basket = useSelector((state) => state.basket);
+  const catalog = useCatalog();
   const history = useHistory();
   const dispatch = useDispatch();
   const itemCount = basket.reduce((n, item) => n + item.quantity, 0);
   const subtotal = calculateTotal(basket.map((product) => product.price * product.quantity));
+
+  // Reflect inventory changes (price, stock, removed products) in the cart.
+  useEffect(() => {
+    dispatch(syncBasket(catalog));
+  }, [catalog]);
 
   useEffect(() => {
     const onKeyDown = (e) => { if (e.key === 'Escape') closeBasket(); };

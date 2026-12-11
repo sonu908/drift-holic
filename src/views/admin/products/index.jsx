@@ -1,31 +1,64 @@
 import { Boundary, MessageDisplay } from '@/components/common';
-import { AppliedFilters } from '@/components/product';
+import { getStockLevel } from '@/helpers/inventory';
 import { useCatalog, useDocumentTitle, useScrollTop } from '@/hooks';
-import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { resetFilter } from '@/redux/actions/filterActions';
-import { selectFilter } from '@/selectors/selector';
-import { ProductsNavbar } from '../components';
-import ProductsTable from '../components/ProductsTable';
+import React, { useMemo, useState } from 'react';
+import { useHistory, useLocation } from 'react-router-dom';
+import { matchesKeyword } from '@/selectors/selector';
+import { ProductsNavbar, ProductsTable, StockAlerts } from '../components';
 
+const STOCK_FILTERS = ['all', 'in', 'low', 'out'];
+
+// Inventory: search, filter by category and stock level, quick price/stock edits.
 const Products = () => {
-  useDocumentTitle('Products | Admin');
+  useDocumentTitle('Inventory | Admin');
   useScrollTop();
   const catalog = useCatalog();
-  const filter = useSelector((state) => state.filter);
-  const dispatch = useDispatch();
-  const filteredProducts = selectFilter(catalog, filter);
+  const history = useHistory();
+  const { search } = useLocation();
+  const stockParam = new URLSearchParams(search).get('stock');
+  const stockFilter = STOCK_FILTERS.includes(stockParam) ? stockParam : 'all';
+  const [keyword, setKeyword] = useState('');
+  const [category, setCategory] = useState('');
+
+  const setStockFilter = (value) => history.replace({ search: value === 'all' ? '' : `?stock=${value}` });
+
+  const counts = useMemo(() => catalog.reduce((acc, product) => {
+    acc[getStockLevel(product.maxQuantity)] += 1;
+    return acc;
+  }, { in: 0, low: 0, out: 0 }), [catalog]);
+
+  const filtered = catalog.filter((product) => (
+    (!keyword || matchesKeyword(product, keyword))
+    && (!category || product.category === category)
+    && (stockFilter === 'all' || getStockLevel(product.maxQuantity) === stockFilter)
+  ));
+
+  const resetFilters = () => {
+    setKeyword('');
+    setCategory('');
+    setStockFilter('all');
+  };
 
   return (
     <Boundary>
-      <ProductsNavbar productsCount={filteredProducts.length} totalProductsCount={catalog.length} />
-      <AppliedFilters />
-      {filteredProducts.length > 0 ? (
-        <ProductsTable filteredProducts={filteredProducts} />
+      <ProductsNavbar
+        category={category}
+        counts={{ all: catalog.length, ...counts }}
+        keyword={keyword}
+        onCategoryChange={setCategory}
+        onKeywordChange={setKeyword}
+        onStockChange={setStockFilter}
+        productsCount={filtered.length}
+        stockFilter={stockFilter}
+        totalProductsCount={catalog.length}
+      />
+      <StockAlerts products={catalog} limit={3} />
+      {filtered.length > 0 ? (
+        <ProductsTable filteredProducts={filtered} />
       ) : (
         <MessageDisplay
-          message="No products match"
-          action={() => dispatch(resetFilter())}
+          message={catalog.length ? 'No products match these filters' : 'No products yet'}
+          action={catalog.length ? resetFilters : undefined}
           buttonLabel="Clear Filters"
         />
       )}

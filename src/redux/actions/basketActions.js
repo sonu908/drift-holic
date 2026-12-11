@@ -1,7 +1,7 @@
 import {
   ADD_QTY_ITEM, ADD_TO_BASKET,
   CLEAR_BASKET,
-  MINUS_QTY_ITEM, REMOVE_FROM_BASKET
+  MINUS_QTY_ITEM, REMOVE_FROM_BASKET, SYNC_BASKET
 } from '@/constants/constants';
 
 export const addToBasket = (product) => ({
@@ -26,4 +26,9 @@ export const addQtyItem = (id) => ({
 export const minusQtyItem = (id) => ({
   type: MINUS_QTY_ITEM,
   payload: id
+});
+
+export const syncBasket = (catalog) => ({
+  type: SYNC_BASKET,
+  payload: catalog
 });

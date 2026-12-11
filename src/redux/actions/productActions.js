@@ -57,11 +57,13 @@ export const removeProductSuccess = (id) => ({
   payload: id
 });
 
-export const editProduct = (id, updates) => ({
+// options: { redirect: false } stays on the current page; { message } sets the toast.
+export const editProduct = (id, updates, options = {}) => ({
   type: EDIT_PRODUCT,
   payload: {
     id,
-    updates
+    updates,
+    options
   }
 });
 

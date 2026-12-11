@@ -65,9 +65,12 @@ const Footer = () => (
       </div>
     </div>
     <div className="footer-bottom">
-      <div className="container">
-        &copy;
-        {` ${new Date().getFullYear()} ${SITE_NAME}. All rights reserved.`}
+      <div className="container footer-bottom-inner">
+        <span>
+          &copy;
+          {` ${new Date().getFullYear()} ${SITE_NAME}. All rights reserved.`}
+        </span>
+        <Link className="footer-staff-link" rel="nofollow" to={ROUTES.ADMIN_LOGIN}>Staff Login</Link>
       </div>
     </div>
   </footer>

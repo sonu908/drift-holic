@@ -511,3 +511,26 @@
   color: $text-dim;
   text-align: center;
 }
+
+.footer-bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem 1.6rem;
+
+  @include up($bp-md) { justify-content: space-between; }
+}
+
+// Kept low-key on purpose: for staff, not shoppers.
+.footer-staff-link {
+  color: $text-dim;
+  font-size: 1.15rem;
+  opacity: .7;
+
+  &:hover,
+  &:focus-visible {
+    color: $text-muted;
+    opacity: 1;
+  }
+}

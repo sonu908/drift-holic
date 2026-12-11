@@ -7,7 +7,7 @@ import { NavLink } from 'react-router-dom';
 
 const links = [
   { to: ADMIN_DASHBOARD, label: 'Dashboard', icon: <DashboardOutlined /> },
-  { to: ADMIN_PRODUCTS, label: 'Products', icon: <AppstoreOutlined /> },
+  { to: ADMIN_PRODUCTS, label: 'Inventory', icon: <AppstoreOutlined /> },
   { to: ADD_PRODUCT, label: 'Add Product', icon: <PlusOutlined /> }
 ];
 

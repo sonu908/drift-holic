@@ -20,8 +20,10 @@ npm run serve    # preview the production build
   Replace them with real product photos.
 - **Catalogue:** products are seeded from `src/data/products.js`.
 - **Checkout:** no sign-in needed. "Proceed to Pay" opens a blank `/payment` page where a payment gateway can be added later.
-- **Accounts:** sign-in is a local demo. Any email and password work.
-  Signing in as `admin@driftholic.com` opens the admin panel at `/admin/dashboard`.
+- **Accounts:** customer sign-in is a local demo. Any email and password work.
+- **Admin panel:** `/admin/login` (demo-only temporary login). Credentials are not stored in the repo:
+  copy `.env.example` to `.env.local` and run `npm run admin:hash -- <adminId> <password>`.
+  See "Admin login and inventory" in [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md).
 
 See [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md) for the architecture.
 

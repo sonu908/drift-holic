@@ -1,16 +1,19 @@
 import { AdminNavigation, AdminSideBar } from '@/components/common';
+import { ADMIN_LOGIN } from '@/constants/routes';
+import { isSessionValid } from '@/services/adminAuthService';
 import PropType from 'prop-types';
 import React from 'react';
-import { connect } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { Redirect, Route } from 'react-router-dom';
 
-const AdminRoute = ({
-  isAuth, role, component: Component, ...rest
-}) => (
-  <Route
-    {...rest}
-    component={(props) => (
-      isAuth && role === 'ADMIN' ? (
+// Admin pages: need a valid admin session, otherwise go to the admin login.
+const AdminRoute = ({ component: Component, ...rest }) => {
+  const session = useSelector((state) => state.adminAuth);
+
+  return (
+    <Route
+      {...rest}
+      render={(props) => (isSessionValid(session) ? (
         <>
           <AdminNavigation />
           <div className="admin-layout">
@@ -20,25 +23,15 @@ const AdminRoute = ({
             </main>
           </div>
         </>
-      ) : <Redirect to="/" />
-    )}
-  />
-);
-
-const mapStateToProps = ({ auth }) => ({
-  isAuth: !!auth,
-  role: auth?.role || ''
-});
-
-AdminRoute.defaultProps = {
-  isAuth: false,
-  role: 'USER'
+      ) : (
+        <Redirect to={{ pathname: ADMIN_LOGIN, state: { from: props.location } }} />
+      ))}
+    />
+  );
 };
 
 AdminRoute.propTypes = {
-  isAuth: PropType.bool,
-  role: PropType.string,
   component: PropType.func.isRequired
 };
 
-export default connect(mapStateToProps)(AdminRoute);
+export default AdminRoute;

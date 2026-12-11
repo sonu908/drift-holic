@@ -5,7 +5,6 @@ import {
   SIGNUP
 } from '@/constants/constants';
 import { SIGNIN as ROUTE_SIGNIN } from '@/constants/routes';
-import { ADMIN_EMAIL } from '@/constants/site';
 import defaultAvatar from '@/images/defaultAvatar.jpg';
 import defaultBanner from '@/images/community-truck.jpg';
 import { call, put } from 'redux-saga/effects';
@@ -65,7 +64,7 @@ function* authSaga({ type, payload }) {
         id: `user-${email}`,
         fullname: capitalizeWords(namePart.replace(/[._-]+/g, ' ')),
         email,
-        role: email === ADMIN_EMAIL ? 'ADMIN' : 'USER'
+        role: 'USER'
       });
       break;
     }

@@ -99,21 +99,29 @@
   margin: 0;
   @include display(800);
   font-size: clamp(2.6rem, 4vw, 3.4rem);
+
+  span {
+    margin-left: 1rem;
+    color: $text-dim;
+    font-size: .6em;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .admin-stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
   margin: 2rem 0;
 
   @include up($bp-lg) {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .admin-stat {
   display: flex;
+  transition: border-color .2s, transform .2s;
   flex-direction: column;
   gap: .4rem;
   padding: 1.6rem;
@@ -331,4 +339,243 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.admin-stat {
+  &:hover {
+    border-color: $border-strong;
+    transform: translateY(-2px);
+  }
+
+  &.is-warn {
+    border-color: rgba(250, 204, 21, .35);
+    .admin-stat-icon { color: $warning; }
+  }
+
+  &.is-danger {
+    border-color: rgba(255, 77, 87, .4);
+    .admin-stat-icon { color: $danger; }
+  }
+}
+
+.admin-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-demo-badge {
+  padding: .4rem .8rem;
+  border: 1px solid rgba(250, 204, 21, .4);
+  border-radius: 99rem;
+  color: $warning;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include down($bp-sm) { display: none; }
+}
+
+//
+// ADMIN LOGIN ---------
+//
+.admin-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.admin-login-demo {
+  display: flex;
+  gap: .8rem;
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(250, 204, 21, .35);
+  border-radius: $radius-sm;
+  background: rgba(250, 204, 21, .06);
+  color: $warning;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-align: left;
+
+  .anticon { margin-top: .3rem; }
+}
+
+//
+// INVENTORY ---------
+//
+.inventory-toolbar {
+  margin-bottom: 1.6rem;
+
+  .admin-toolbar { margin-bottom: 1.2rem; }
+}
+
+.inventory-filters {
+  display: grid;
+  gap: 1rem;
+
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  @include up($bp-xl) {
+    grid-template-columns: minmax(0, 1fr) 20rem auto;
+  }
+}
+
+.inventory-search {
+  position: relative;
+
+  .anticon {
+    position: absolute;
+    top: 50%;
+    left: 1.4rem;
+    color: $text-dim;
+    transform: translateY(-50%);
+  }
+
+  .input-form { padding-left: 4rem; }
+}
+
+.inventory-tabs {
+  display: flex;
+  gap: .6rem;
+  overflow-x: auto;
+
+  @include up($bp-md) { grid-column: 1 / -1; }
+  @include up($bp-xl) { grid-column: auto; }
+}
+
+.inventory-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  flex-shrink: 0;
+  height: 4.6rem;
+  padding: 0 1.4rem;
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
+  background: $surface-2;
+  color: $text-muted;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  span {
+    min-width: 2.2rem;
+    padding: .1rem .6rem;
+    border-radius: 99rem;
+    background: $surface-3;
+    color: $text;
+    font-size: 1.15rem;
+    text-align: center;
+  }
+
+  &:hover { color: $white; }
+
+  &.is-active {
+    border-color: $red;
+    background: rgba(227, 19, 27, .12);
+    color: $white;
+  }
+
+  &.is-low span { color: $warning; }
+  &.is-out span { color: $danger; }
+}
+
+.inventory-table {
+  td small {
+    display: block;
+    margin-top: .2rem;
+    color: $text-dim;
+    font-size: 1.2rem;
+  }
+
+  tr.is-stock-out td:not(:last-child) { opacity: .75; }
+}
+
+.inventory-input {
+  width: 11rem !important;
+  height: 3.8rem !important;
+  padding: 0 1rem !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-input-sm { width: 8rem !important; }
+
+.stock-badge {
+  display: inline-block;
+  padding: .3rem .9rem;
+  border-radius: 99rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &.is-in {
+    background: rgba(34, 197, 94, .12);
+    color: $green;
+  }
+
+  &.is-low {
+    background: rgba(250, 204, 21, .12);
+    color: $warning;
+  }
+
+  &.is-out {
+    background: rgba(255, 77, 87, .12);
+    color: $danger;
+  }
+}
+
+.stock-alerts {
+  margin: 0 0 2rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid rgba(250, 204, 21, .3);
+  border-radius: $radius;
+  background: rgba(250, 204, 21, .04);
+
+  ul {
+    display: grid;
+    gap: .2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1.2rem;
+    padding: .8rem 0;
+    border-top: 1px solid $border;
+    font-size: 1.4rem;
+
+    a {
+      flex: 1;
+      min-width: 16rem;
+      color: $text;
+      font-weight: 500;
+
+      &:hover { color: $red-bright; }
+    }
+  }
+}
+
+.stock-alerts-title {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0 0 .8rem;
+  color: $warning;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stock-alerts-qty {
+  color: $text-muted;
+  font-variant-numeric: tabular-nums;
 }

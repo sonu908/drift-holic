@@ -1,51 +1,78 @@
 import {
-  AppstoreOutlined, PlusOutlined, StarOutlined, WarningOutlined
+  AppstoreOutlined, DatabaseOutlined, PlusOutlined, StopOutlined, WarningOutlined
 } from '@ant-design/icons';
 import { ADD_PRODUCT, ADMIN_PRODUCTS } from '@/constants/routes';
+import { LOW_STOCK_THRESHOLD } from '@/constants/site';
+import localProducts from '@/data/products';
+import { summarizeInventory } from '@/helpers/inventory';
+import { displayActionMessage } from '@/helpers/utils';
 import { useCatalog, useDocumentTitle, useScrollTop } from '@/hooks';
 import React from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { getProductsSuccess } from '@/redux/actions/productActions';
+import { isApiEnabled } from '@/services/api';
+import { StockAlerts } from '../components';
 
 const Dashboard = () => {
   useDocumentTitle('Admin Dashboard');
   useScrollTop();
   const products = useCatalog();
-  const fullname = useSelector((state) => state.profile.fullname);
+  const dispatch = useDispatch();
+  const summary = summarizeInventory(products);
 
   const stats = [
-    { label: 'Products', value: products.length, icon: <AppstoreOutlined /> },
-    { label: 'Featured', value: products.filter((p) => p.isFeatured).length, icon: <StarOutlined /> },
-    { label: 'Low Stock (≤ 5)', value: products.filter((p) => p.maxQuantity <= 5).length, icon: <WarningOutlined /> }
+    {
+      label: 'Total Products', value: summary.totalProducts, icon: <AppstoreOutlined />, to: `${ADMIN_PRODUCTS}?stock=all`
+    },
+    {
+      label: 'Units in Stock', value: summary.unitsInStock, icon: <DatabaseOutlined />, to: `${ADMIN_PRODUCTS}?stock=in`
+    },
+    {
+      label: `Low Stock (≤ ${LOW_STOCK_THRESHOLD})`, value: summary.lowStock, icon: <WarningOutlined />, to: `${ADMIN_PRODUCTS}?stock=low`, tone: summary.lowStock ? 'warn' : ''
+    },
+    {
+      label: 'Out of Stock', value: summary.outOfStock, icon: <StopOutlined />, to: `${ADMIN_PRODUCTS}?stock=out`, tone: summary.outOfStock ? 'danger' : ''
+    }
   ];
+
+  const onRestoreCatalog = () => {
+    if (!window.confirm('Restore the original demo catalogue? Your product and stock changes will be lost.')) return;
+    dispatch(getProductsSuccess(localProducts));
+    displayActionMessage('Demo catalogue restored', 'info');
+  };
 
   return (
     <div className="admin-dashboard">
-      <h1 className="admin-title">{`Welcome back${fullname ? `, ${fullname.split(' ')[0]}` : ''}`}</h1>
-      <p className="text-subtle">Here&apos;s a quick look at your store.</p>
+      <h1 className="admin-title">Dashboard</h1>
+      <p className="text-subtle">Inventory at a glance.</p>
       <div className="admin-stats">
         {stats.map((stat) => (
-          <div className="admin-stat" key={stat.label}>
+          <Link className={`admin-stat ${stat.tone ? `is-${stat.tone}` : ''}`} key={stat.label} to={stat.to}>
             <span className="admin-stat-icon">{stat.icon}</span>
             <strong>{stat.value}</strong>
             <span>{stat.label}</span>
-          </div>
+          </Link>
         ))}
       </div>
+      <StockAlerts products={products} limit={6} />
       <div className="admin-dashboard-actions">
         <Link className="button" to={ADMIN_PRODUCTS}>
           <AppstoreOutlined />
-          Manage Products
+          Manage Inventory
         </Link>
         <Link className="button button-outline" to={ADD_PRODUCT}>
           <PlusOutlined />
           Add Product
         </Link>
       </div>
-      <p className="admin-hint">
-        Products are stored in memory for this demo: changes reset when the page reloads.
-        Edit src/data/products.js to change the default catalog.
-      </p>
+      {!isApiEnabled && (
+        <p className="admin-hint">
+          Demo mode: inventory is saved in this browser only.
+          {' '}
+          <button className="button-link" onClick={onRestoreCatalog} type="button">Restore demo catalogue</button>
+        </p>
+      )}
     </div>
   );
 };

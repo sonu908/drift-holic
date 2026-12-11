@@ -1,3 +1,4 @@
+import adminAuthReducer from './adminAuthReducer';
 import authReducer from './authReducer';
 import basketReducer from './basketReducer';
 import checkoutReducer from './checkoutReducer';
@@ -14,6 +15,7 @@ const rootReducer = {
   wishlist: wishlistReducer,
   orders: orderReducer,
   auth: authReducer,
+  adminAuth: adminAuthReducer,
   profile: profileReducer,
   filter: filterReducer,
   checkout: checkoutReducer,

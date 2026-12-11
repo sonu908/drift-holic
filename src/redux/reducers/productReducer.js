@@ -7,6 +7,8 @@ import {
 
 const initState = {
   items: [],
+  // True once the catalogue has been loaded, so an empty list stays empty.
+  seeded: false,
   searchedProducts: { items: [] }
 };
 
@@ -15,7 +17,8 @@ export default (state = initState, action) => {
     case GET_PRODUCTS_SUCCESS:
       return {
         ...state,
-        items: action.payload
+        items: action.payload,
+        seeded: true
       };
     case ADD_PRODUCT_SUCCESS:
       return {

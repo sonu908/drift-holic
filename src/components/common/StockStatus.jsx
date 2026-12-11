@@ -1,15 +1,16 @@
+import { getStockLevel } from '@/helpers/inventory';
 import PropType from 'prop-types';
 import React from 'react';
 
 const StockStatus = ({ quantity }) => {
-  const inStock = quantity > 0;
-  const low = inStock && quantity <= 5;
+  const level = getStockLevel(quantity);
 
   return (
-    <p className={`stock-status ${inStock ? 'is-in-stock' : 'is-out-of-stock'}`}>
+    <p className={`stock-status ${level === 'out' ? 'is-out-of-stock' : 'is-in-stock'}`}>
       <span className="stock-status-dot" aria-hidden="true" />
-      {!inStock && 'Out of Stock'}
-      {inStock && (low ? `Only ${quantity} left` : 'In Stock')}
+      {level === 'out' && 'Out of Stock'}
+      {level === 'low' && `Only ${quantity} left`}
+      {level === 'in' && 'In Stock'}
     </p>
   );
 };

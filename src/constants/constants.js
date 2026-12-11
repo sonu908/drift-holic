@@ -45,3 +45,10 @@ export const REMOVE_SELECTED_RECENT = 'REMOVE_SELECTED_RECENT';
 export const LOADING = 'LOADING';
 export const IS_AUTHENTICATING = 'IS_AUTHENTICATING';
 export const SET_REQUEST_STATUS = 'SET_REQUEST_STATUS';
+
+// Admin session (separate from customer accounts)
+export const ADMIN_LOGIN_SUCCESS = 'ADMIN_LOGIN_SUCCESS';
+export const ADMIN_LOGOUT = 'ADMIN_LOGOUT';
+
+// Keeps cart items in line with the latest inventory
+export const SYNC_BASKET = 'SYNC_BASKET';

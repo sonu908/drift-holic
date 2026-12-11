@@ -2,7 +2,9 @@ import { StoreChrome } from '@/components/layout';
 import * as ROUTES from '@/constants/routes';
 import { createBrowserHistory } from 'history';
 import React from 'react';
-import { Route, Router, Switch } from 'react-router-dom';
+import {
+  Redirect, Route, Router, Switch
+} from 'react-router-dom';
 import * as view from '@/views';
 import AdminRoute from './AdminRoute';
 import ClientRoute from './ClientRoute';
@@ -16,6 +18,13 @@ const AppRouter = () => (
     <Switch>
       {/* Blank page with no store chrome; a payment gateway goes here. */}
       <Route component={view.Payment} exact path={ROUTES.PAYMENT} />
+      {/* Admin panel: own layout, separate login. */}
+      <Route component={view.AdminLogin} exact path={ROUTES.ADMIN_LOGIN} />
+      <Redirect exact from="/admin" to={ROUTES.ADMIN_DASHBOARD} />
+      <AdminRoute component={view.Dashboard} exact path={ROUTES.ADMIN_DASHBOARD} />
+      <AdminRoute component={view.Products} path={ROUTES.ADMIN_PRODUCTS} />
+      <AdminRoute component={view.AddProduct} path={ROUTES.ADD_PRODUCT} />
+      <AdminRoute component={view.EditProduct} path={`${ROUTES.EDIT_PRODUCT}/:id`} />
       <Route>
         <StoreChrome>
           <Switch>
@@ -35,10 +44,6 @@ const AppRouter = () => (
             <Route component={view.CheckOutStep1} path={ROUTES.CHECKOUT_STEP_1} />
             <Route component={view.CheckOutStep2} path={ROUTES.CHECKOUT_STEP_2} />
             <Route component={view.CheckOutStep3} path={ROUTES.CHECKOUT_STEP_3} />
-            <AdminRoute component={view.Dashboard} exact path={ROUTES.ADMIN_DASHBOARD} />
-            <AdminRoute component={view.Products} path={ROUTES.ADMIN_PRODUCTS} />
-            <AdminRoute component={view.AddProduct} path={ROUTES.ADD_PRODUCT} />
-            <AdminRoute component={view.EditProduct} path={`${ROUTES.EDIT_PRODUCT}/:id`} />
             <PublicRoute component={view.PageNotFound} />
           </Switch>
         </StoreChrome>

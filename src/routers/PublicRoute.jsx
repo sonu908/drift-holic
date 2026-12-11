@@ -1,22 +1,19 @@
-import { ADMIN_DASHBOARD, SIGNIN, SIGNUP } from '@/constants/routes';
+import { SIGNIN, SIGNUP } from '@/constants/routes';
 import PropType from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
 import { Redirect, Route } from 'react-router-dom';
 
+// Public pages. Signed-in customers skip the sign-in and sign-up pages.
 const PublicRoute = ({
-  isAuth, role, component: Component, path, ...rest
+  isAuth, component: Component, path, ...rest
 }) => (
   <Route
     {...rest}
     render={(props) => {
       const { from } = props.location.state || { from: { pathname: '/' } };
 
-      if (isAuth && role === 'ADMIN') {
-        return <Redirect to={ADMIN_DASHBOARD} />;
-      }
-
-      if ((isAuth && role === 'USER') && (path === SIGNIN || path === SIGNUP)) {
+      if (isAuth && (path === SIGNIN || path === SIGNUP)) {
         return <Redirect to={from} />;
       }
 
@@ -31,20 +28,17 @@ const PublicRoute = ({
 
 PublicRoute.defaultProps = {
   isAuth: false,
-  role: 'USER',
   path: '/'
 };
 
 PublicRoute.propTypes = {
   isAuth: PropType.bool,
-  role: PropType.string,
   component: PropType.func.isRequired,
   path: PropType.string
 };
 
 const mapStateToProps = ({ auth }) => ({
-  isAuth: !!auth,
-  role: auth?.role || ''
+  isAuth: !!auth
 });
 
 export default connect(mapStateToProps)(PublicRoute);
